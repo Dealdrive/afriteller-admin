@@ -5,3 +5,14 @@ routes/.DS_Store
 /dist
 out
 dist
+
+# Added by AutoDeploy AI — keeps secrets out of Git
+node_modules/
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+secrets.env
+*.pem
+id_rsa
+id_ed25519
