@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
-import { NavLink, Outlet, useLocation, Link } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAdminAuth } from '../context/useAdminAuth';
 import { adminGetNavCounts } from '../api/adminApiServices';
+import AlertsBell from './AlertsBell';
 import {
   LayoutDashboard,
   Users,
@@ -29,7 +30,6 @@ import {
   LogOut,
   Menu,
   X,
-  Bell,
   WalletCards,
   Landmark,
   LifeBuoy,
@@ -135,16 +135,17 @@ export default function AdminLayout() {
       return next;
     });
 
+  const refreshCounts = useCallback(() => {
+    adminGetNavCounts()
+      .then((res) => res?.data && setCounts(res.data))
+      .catch(() => {});
+  }, []);
+
   useEffect(() => {
-    let alive = true;
-    const load = () =>
-      adminGetNavCounts()
-        .then((res) => alive && res?.data && setCounts(res.data))
-        .catch(() => {});
-    load();
-    const timer = setInterval(load, COUNTS_REFRESH_MS);
-    return () => { alive = false; clearInterval(timer); };
-  }, [location.pathname]);
+    refreshCounts();
+    const timer = setInterval(refreshCounts, COUNTS_REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [location.pathname, refreshCounts]);
 
   const sections = NAV_SECTIONS
     .map((section) => ({ ...section, items: section.items.filter((item) => hasPermission(item.perm)) }))
@@ -289,10 +290,7 @@ export default function AdminLayout() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link to="/" title="Alerts on the dashboard" className="relative p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition">
-              <Bell size={18} />
-              {counts.alerts > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-400 rounded-full"></span>}
-            </Link>
+            <AlertsBell count={counts.alerts || 0} onChange={refreshCounts} />
             <div className="hidden md:flex flex-col text-right">
               <span className="text-xs font-semibold text-slate-800">{admin?.email}</span>
               <span className="text-[10px] text-emerald-600">{ROLE_LABEL[admin?.adminRole] || 'Admin'}</span>
