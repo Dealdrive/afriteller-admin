@@ -163,9 +163,7 @@ export default function AdminLayout() {
         {/* Brand */}
         <div className="h-16 px-6 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-black text-white text-lg shadow-lg shadow-emerald-500/20">
-              A
-            </div>
+            <img src="/favicon.svg" alt="Afriteller" className="w-9 h-9 shadow-lg shadow-emerald-500/20 rounded-full" />
             <div>
               <div className="font-bold text-slate-900 tracking-wide text-base leading-none">
                 AFRITELLER

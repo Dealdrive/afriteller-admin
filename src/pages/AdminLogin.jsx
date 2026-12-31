@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAdminAuth } from '../context/useAdminAuth';
 import { toast } from 'react-toastify';
-import { ShieldCheck, Lock, Mail, ArrowRight } from 'lucide-react';
+import { Lock, Mail, ArrowRight } from 'lucide-react';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -44,9 +44,7 @@ export default function AdminLogin() {
       <div className="w-full max-w-md relative z-10">
         {/* Brand Banner */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 shadow-xl shadow-emerald-500/20 mb-4 border border-emerald-400/30">
-            <ShieldCheck className="w-8 h-8 text-white" />
-          </div>
+          <img src="/favicon.svg" alt="Afriteller" className="inline-block w-16 h-16 rounded-full shadow-xl shadow-emerald-500/20 mb-4" />
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             AFRITELLER ADMIN
           </h1>
