@@ -547,9 +547,11 @@ export const adminUpdateAppVersion = async (platform, data) => {
 };
 
 // ── Loans & Credit ────────────────────────────────────────────
-export const adminGetLoans = async (params = {}) => {
-  const query = new URLSearchParams(params).toString();
-  const res = await adminApiClient.get(`/admin/loans?${query}`);
+export const adminGetLoans = (params) => getWithParams('/admin/loans', params);
+
+// Full loan record, with short-lived links to collateral photos and documents.
+export const adminGetLoan = async (id) => {
+  const res = await adminApiClient.get(`/admin/loans/${id}`);
   return res.data;
 };
 

@@ -38,6 +38,9 @@ function groupOf(a) {
   if (a.type === 'fraud_hold') {
     return { key: 'fraud', title: 'Fraud holds awaiting review', link: '/fraud' };
   }
+  if (a.type === 'loan_application') {
+    return { key: 'loans', title: 'Loan applications to review', link: '/loans' };
+  }
   if (a.type === 'support_ticket' || a.type === 'support_message') {
     return { key: 'support', title: 'Support tickets with new messages', link: '/support' };
   }
